@@ -235,14 +235,14 @@ where
             .push(EdgeWeight { dest: to, weight });
     }
 
-    pub fn nodes(&self) -> std::collections::hash_map::Keys<T, Vec<EdgeWeight<T, W>>> {
+    pub fn nodes(&self) -> std::collections::hash_map::Keys<'_, T, Vec<EdgeWeight<T, W>>> {
         self.map.keys()
     }
 
-    pub fn edges<Q: ?Sized>(&self, node: &Q) -> Vec<T>
+    pub fn edges<Q>(&self, node: &Q) -> Vec<T>
     where
         T: Borrow<Q>,
-        Q: Hash + Eq,
+        Q: Hash + Eq + ?Sized,
     {
         if let Some(edges) = self.map.get(node) {
             edges.iter().map(|e| e.dest.to_owned()).collect::<Vec<T>>()
